@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\BookStoreRequest;
+use App\Mail\SendMail;
 use App\Models\Book;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class BookController extends Controller
 {
     public function index()
     {
+
         $books = Book::all();
         return view('welcome', ['books' => $books]);
     }
@@ -18,14 +22,28 @@ class BookController extends Controller
         return view('create');
     }
 
-    public function store(Request $request)
+    public function store(BookStoreRequest $request)
     {
-        Book::create([
+
+
+
+        $image = '';
+        if ($request->hasFile('image')) {
+            $image = $request->file('image')->store('/images', 'public');
+        }
+
+        $book = Book::create([
             'name' => $request->name,
-            'pages' => $request->pages,
+            'pages' => $request->input('pages'),
             'year' => $request->year,
+            'image' => $image,
         ]);
 
-        return redirect()->route('books.index');
+
+        Mail::to('admin@email.it')->send(new SendMail($book));
+
+        return redirect()
+            ->route('books.index')
+            ->with('success', 'Libro creato con successo!');
     }
 }
