@@ -97,10 +97,6 @@
                     <p style="margin: 5px 0;"><strong>Pagine:</strong> {{ $book->pages }}</p>
                     <p style="margin: 5px 0;"><span class="badge">DISPONIBILE</span></p>
                 </div>
-
-                <div class="book-cover">
-                    <img src="{{ '/images', 'public' . $book->image }}" alt="Copertina di {{ $book->name }}">
-                </div>
             </div>
         </div>
 

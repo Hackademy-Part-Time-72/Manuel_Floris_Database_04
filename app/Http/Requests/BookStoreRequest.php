@@ -37,7 +37,7 @@ class BookStoreRequest extends FormRequest
             'pages.required' => "Numero di pagine obbligatorie.",
             'year.required' => "L'anno è obbligatorio.",
             'year.digits' => "L'anno deve essere composto esattamente da 4 numeri.",
-            'image.image' => "L'immagine deve essere un file immagine.",
+            'image.mimes' => "L'immagine deve essere un file immagine.",
             'image.max' => "L'immagine deve avere un peso massimo di 2MB.",
 
         ];
