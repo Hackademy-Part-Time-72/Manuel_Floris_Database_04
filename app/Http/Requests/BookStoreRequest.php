@@ -25,6 +25,7 @@ class BookStoreRequest extends FormRequest
             'name' => ['required', 'min:3', 'max:100'],
             'pages' => ['required'],
             'year' => ['required', 'digits:4'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
         ];
     }
 
@@ -36,6 +37,8 @@ class BookStoreRequest extends FormRequest
             'pages.required' => "Numero di pagine obbligatorie.",
             'year.required' => "L'anno è obbligatorio.",
             'year.digits' => "L'anno deve essere composto esattamente da 4 numeri.",
+            'image.image' => "L'immagine deve essere un file immagine.",
+            'image.max' => "L'immagine deve avere un peso massimo di 2MB.",
 
         ];
     }
