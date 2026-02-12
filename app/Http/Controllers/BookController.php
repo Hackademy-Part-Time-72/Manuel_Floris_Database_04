@@ -12,20 +12,27 @@ class BookController extends Controller
 {
     public function index()
     {
-
-        $books = Book::all();
+        if (isset(auth()->user()->id)) {
+            $books = Book::where('user_id', '=', auth()->user()->id)->get();
+        } else {
+            $books = Book::all();
+        }
         return view('welcome', ['books' => $books]);
     }
+
 
     public function create()
     {
         return view('create');
     }
 
+    public function show(Book $book)
+    {
+        return view('show', compact('book'));
+    }
+
     public function store(BookStoreRequest $request)
     {
-
-
 
         $image = '';
         if ($request->hasFile('image')) {
