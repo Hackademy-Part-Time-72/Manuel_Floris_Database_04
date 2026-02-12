@@ -44,6 +44,7 @@ class BookController extends Controller
             'pages' => $request->input('pages'),
             'year' => $request->year,
             'image' => $image,
+            'user_id' => auth()->user()->id
         ]);
 
 
