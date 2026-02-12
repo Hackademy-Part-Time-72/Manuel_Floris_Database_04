@@ -54,4 +54,9 @@ class BookController extends Controller
             ->route('books.index')
             ->with('success', 'Libro creato con successo!');
     }
+
+    public function private()
+    {
+        return view('private');
+    }
 }

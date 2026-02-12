@@ -47,9 +47,9 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="image" class="form-label fw-semibold">Copertina Libro</label>
+                                <label for="formControl4" class="form-label fw-semibold">Copertina Libro</label>
                                 <input type="file" class="form-control @error('image') is-invalid @enderror"
-                                    id="image" name="image">
+                                    id="FormControl4" name="image">
                                 @error('image')
                                     <div class="invalid-feedback">
                                         {{ $message }}
